@@ -3,16 +3,16 @@
 pipeline{
 
     agent any
-    stages{
-        stage('Git Checkout'){
-            steps{
-                script{
-                    git branch 'main', url: 'https://github.com/RichardJosephUST/richard-java-app.git'
-                }
-            }
-        }
-    }
-}
+//     stages{
+//         stage('Git Checkout'){
+//             steps{
+//                 script{
+//                     git branch 'main', url: 'https://github.com/RichardJosephUST/richard-java-app.git'
+//                 }
+//             }
+//         }
+//     }
+// }
     // parameters{
 
     //     choice(name: 'action', choices: 'create\ndelete', description: 'Choose create/Destroy')
@@ -21,17 +21,17 @@ pipeline{
     //     string(name: 'DockerHubUser', description: "name of the Application", defaultValue: 'vikashashoke')
     // }
 
-    // stages{
+    stages{
          
-    //     stage('Git Checkout'){
-    //                 when { expression {  params.action == 'create' } }
-    //         steps{
-    //         gitCheckout(
-    //             branch: "main",
-    //             url: "https://github.com/vikash-kumar01/mrdevops_java_app.git"
-    //         )
-    //         }
-    //     }
+        stage('Git Checkout'){
+                    when { expression {  params.action == 'create' } }
+            steps{
+            gitCheckout(
+                branch: "main",
+                url: "https://github.com/RichardJosephUST/richard-java-app.git"
+            )
+            }
+        }
     //      stage('Unit Test maven'){
          
     //      when { expression {  params.action == 'create' } }
@@ -117,5 +117,5 @@ pipeline{
     //            }
     //         }
     //     }      
-    // }
-// }
+    }
+}
