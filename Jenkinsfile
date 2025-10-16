@@ -1,17 +1,18 @@
-@Library('my-shared-library') _
+// @Library('my-shared-library') _
 
 pipeline{
 
     agent any
     stages{
-        stage('Git checkout'){
+        stage('Git Checkout'){
             steps{
                 script{
-                    git branch 'main', url: 'https://github.com/RichardJosephUST/richard-java-app'
+                    git branch 'main', url: 'https://github.com/RichardJosephUST/richard-java-app.git'
                 }
             }
         }
     }
+}
     // parameters{
 
     //     choice(name: 'action', choices: 'create\ndelete', description: 'Choose create/Destroy')
@@ -117,4 +118,4 @@ pipeline{
     //         }
     //     }      
     // }
-}
+// }
